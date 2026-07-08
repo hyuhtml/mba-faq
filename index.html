@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한양대학교 MBA 신입생 FAQ</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  :root{
+    --navy-deep:#12245c;
+    --navy:#2848b6;
+    --navy-bright:#3c63e8;
+    --sky:#e7eeff;
+    --sky-soft:#f4f7ff;
+    --white:#ffffff;
+    --ink:#1a2340;
+    --ink-soft:#4a5678;
+    --line:#dde5ff;
+    --shadow:0 18px 50px -24px rgba(24,44,120,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--sky-soft);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy) 55%,var(--navy-bright) 120%);
+    color:var(--white);
+    padding:76px 24px 130px;
+    overflow:hidden;
+  }
+  .hero::before,.hero::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);
+  }
+  .hero::before{width:420px;height:420px;top:-140px;right:-90px}
+  .hero::after{width:280px;height:280px;bottom:-120px;left:-80px;opacity:.7}
+  .hero-inner{max-width:820px;margin:0 auto;position:relative;z-index:1;text-align:center}
+  .eyebrow{
+    display:inline-block;
+    font-size:.82rem;
+    font-weight:600;
+    letter-spacing:.16em;
+    padding:7px 16px;
+    border:1px solid rgba(255,255,255,.4);
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2rem,5vw,3.1rem);
+    font-weight:800;
+    letter-spacing:-.02em;
+    line-height:1.25;
+  }
+  .hero h1 .sub{display:block;font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:500;color:var(--sky);margin-top:14px}
+  .hero p{margin-top:20px;font-size:1.02rem;color:rgba(231,238,255,.9)}
+
+  /* ---------- FAQ card ---------- */
+  .stage{max-width:820px;margin:-88px auto 0;padding:0 20px 80px;position:relative;z-index:2}
+  .panel{
+    background:var(--white);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:14px;
+    border:1px solid var(--line);
+  }
+  .panel-head{
+    display:flex;align-items:center;gap:12px;
+    padding:20px 18px 22px;
+  }
+  .panel-head .dot{width:10px;height:10px;border-radius:50%;background:var(--navy-bright);box-shadow:0 0 0 5px var(--sky)}
+  .panel-head h2{font-size:1.18rem;font-weight:700;color:var(--navy-deep)}
+
+  .faq{border-top:1px solid var(--line)}
+  .faq-item{
+    border-bottom:1px solid var(--line);
+    padding:24px 14px;
+  }
+  .faq-item:last-child{border-bottom:none}
+  .faq-q{
+    display:flex;align-items:flex-start;gap:16px;
+  }
+  .qtag{
+    flex-shrink:0;
+    font-size:.82rem;font-weight:800;
+    color:var(--navy-bright);
+    background:var(--sky);
+    width:38px;height:38px;
+    border-radius:11px;
+    display:grid;place-items:center;
+    letter-spacing:.02em;
+  }
+  .qtext{flex:1;font-size:1.06rem;font-weight:700;padding-top:6px;color:var(--navy-deep)}
+  .faq-a{
+    padding:12px 0 0 54px;
+    color:var(--ink-soft);
+    font-size:.99rem;
+  }
+  .faq-a a{color:var(--navy-bright);font-weight:700;text-decoration:none;border-bottom:1px solid var(--sky)}
+  .faq-a a:hover{border-bottom-color:var(--navy-bright)}
+    display:inline-block;margin-top:10px;
+    font-size:.85rem;color:var(--navy);
+    background:var(--sky-soft);
+    border:1px dashed var(--line);
+    padding:7px 12px;border-radius:9px;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{
+    max-width:820px;margin:0 auto;padding:0 20px 90px;
+  }
+  .contact-box{
+    background:linear-gradient(120deg,var(--navy) 0%,var(--navy-bright) 100%);
+    color:var(--white);
+    border-radius:22px;
+    padding:34px 30px;
+    text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .contact-box h3{font-size:1.25rem;font-weight:700;margin-bottom:8px}
+  .contact-box p{color:rgba(231,238,255,.92);font-size:.98rem}
+  .contact-box .mail{
+    display:inline-block;margin-top:18px;
+    background:var(--white);color:var(--navy-deep);
+    font-weight:700;text-decoration:none;
+    padding:12px 24px;border-radius:999px;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .contact-box .mail:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(0,0,0,.4)}
+
+  footer{
+    text-align:center;padding:34px 20px 46px;
+    color:var(--ink-soft);font-size:.85rem;
+  }
+  footer strong{color:var(--navy)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto}
+  }
+  @media (max-width:520px){
+    .faq-a{padding-left:14px}
+    .hero{padding:60px 20px 120px}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">HANYANG UNIVERSITY · MBA</span>
+      <h1>신입생 오리엔테이션 안내
+        <span class="sub">8월 입학을 앞둔 여러분을 환영합니다</span>
+      </h1>
+      <p>궁금한 점을 자주 묻는 질문에서 확인해 보세요.</p>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="panel" aria-label="자주 묻는 질문">
+      <div class="panel-head">
+        <span class="dot" aria-hidden="true"></span>
+        <h2>자주 묻는 질문 (FAQ)</h2>
+      </div>
+
+      <div class="faq">
+        <div class="faq-item">
+          <div class="faq-q"><span class="qtag">Q1</span><span class="qtext">오리엔테이션은 필수 참석인가요?</span></div>
+          <div class="faq-a">필수는 아니지만, 학사 운영·수강신청·학교생활 등 중요한 안내가 이루어지므로 참석을 권장드립니다.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span class="qtag">Q2</span><span class="qtext">복장은 어떻게 입고 가면 되나요?</span></div>
+          <div class="faq-a">별도의 복장 규정은 없으며, 단정하고 편한 복장으로 참석하시면 됩니다.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span class="qtag">Q3</span><span class="qtext">주차가 가능한가요?</span></div>
+          <div class="faq-a">가능합니다.<br><span class="note">※ 주차 안내가 있는 경우 별도 기재</span></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span class="qtag">Q4</span><span class="qtext">저녁 식사(또는 다과)가 제공되나요?</span></div>
+          <div class="faq-a">○○ 제공 예정입니다.<br><span class="note">※ 제공 항목이 확정되면 해당 내용으로 수정</span></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span class="qtag">Q5</span><span class="qtext">가족이나 지인이 함께 참석할 수 있나요?</span></div>
+          <div class="faq-a">행사 운영상 신입생 본인만 참석 가능합니다.<br><span class="note">※ 동반 참석 가능 시 해당 내용으로 수정</span></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span class="qtag">Q6</span><span class="qtext">참석이 어려운데 자료를 받을 수 있나요?</span></div>
+          <div class="faq-a">행사 종료 후 필요한 안내사항은 별도로 공지드릴 예정입니다.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q"><span class="qtag">Q7</span><span class="qtext">참석 여부를 변경하고 싶습니다.</span></div>
+          <div class="faq-a"><a href="mailto:hanyangmba95@gmail.com">hanyangmba95@gmail.com</a> 으로 불참 여부를 보내주시면 변경을 도와드리겠습니다.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>한양대학교 MBA</strong> · 신입생 오리엔테이션 안내 페이지
+  </footer>
+
+</body>
+</html>
